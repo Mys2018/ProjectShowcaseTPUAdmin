@@ -1,25 +1,68 @@
-import type { Project, ProjectDto, ProjectStatus } from '../model/types'
+import type { Project, ProjectDto, ProjectStatus, ProjectType } from '../model/types'
+
+const STATUS_MAP: Record<string, ProjectStatus> = {
+  pending: 'Pending',
+  needsrework: 'NeedsRework',
+  needs_rework: 'NeedsRework',
+  recruiting: 'Recruiting',
+  recruitmentcompleted: 'RecruitmentCompleted',
+  recruitment_completed: 'RecruitmentCompleted',
+  inprogress: 'InProgress',
+  in_progress: 'InProgress',
+  completed: 'Completed',
+  rejected: 'Rejected',
+  notimplemented: 'NotImplemented',
+  not_implemented: 'NotImplemented'
+}
+
+const normalizeStatus = (raw: string): ProjectStatus => {
+  return STATUS_MAP[raw.toLowerCase()] ?? 'Pending'
+}
+
+const inferProjectType = (dto: ProjectDto): ProjectType => {
+  if (dto.type) return dto.type
+  if ('businessGoal' in dto.prdMeta) return 'Real'
+  if ('problemStatement' in dto.prdMeta) return 'Case'
+  return 'Study'
+}
+
+const parseDeadline = (deadlineStr: string): Date => {
+  const [year, month, day] = deadlineStr.split('-').map(Number)
+  return new Date(year, month - 1, day)
+}
 
 export const mapProjectDto = (dto: ProjectDto): Project => ({
-  type: dto.type,
+  type: inferProjectType(dto),
   id: dto.id,
   ownerId: dto.ownerId.toString(),
-  partnerId: dto.partnerId,
-  status: dto.status.toLowerCase() as ProjectStatus,
+  partner: {
+    id: dto.partner?.projectPartnerId ?? dto.partnerId ?? '',
+    name: dto.partner?.name ?? (dto.partnerId ? `Партнёр ${dto.partnerId}` : 'Без партнёра'),
+    profilePicture: dto.partner?.profilePicture
+  },
+  status: normalizeStatus(dto.status),
   meta: dto.meta,
   checkpointGroup: {
-    id: dto.checkpoints.id,
-    title: dto.checkpoints.name,
-    checkpoints: dto.checkpoints.checkpoints.map(c => {
-      const [year, month, day] = c.deadline.split('-').map(Number)
-      const deadline = new Date(year, month - 1, day)
-      return { title: c.title, deadline: deadline }
-    })
+    id: dto.checkpoints?.id ?? '',
+    title: dto.checkpoints?.name ?? 'Без набора чекпоинтов',
+    checkpoints: (dto.checkpoints?.checkpoints ?? []).map(c => ({
+      title: c.title,
+      deadline: parseDeadline(c.deadline)
+    }))
   },
-  roles: dto.roles?.map(r => {
-    const { places, ...props } = r
-    return { studentIds: places, ...props }
-  }),
+  customCheckpoints: dto.customCheckpoints?.map(c => ({
+    title: c.title,
+    deadline: parseDeadline(c.deadline)
+  })),
+  roles: dto.roles?.map(r => ({
+    roleId: r.roleId,
+    roleType: r.roleType,
+    placesCount: r.placesCount,
+    minPlacesCount: r.minPlacesCount,
+    applicationsCount: r.applicationsCount,
+    studentIds: (r.places ?? []).map(String),
+    skills: r.skills ?? []
+  })),
   primaryTag: {
     id: dto.primaryTag.tagId,
     name: dto.primaryTag.tagName,
@@ -31,6 +74,9 @@ export const mapProjectDto = (dto: ProjectDto): Project => ({
     groupId: t.groupId
   })),
   prdMeta: dto.prdMeta,
+  repository: dto.repository,
+  taskTracker: dto.taskTracker,
+  otherPlatforms: dto.otherPlatforms,
   isPromoted: dto.isPromoted,
   isLikedByMe: dto.isLikedByMe
 })

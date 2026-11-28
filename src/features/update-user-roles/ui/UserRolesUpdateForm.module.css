@@ -55,3 +55,14 @@
     background-color: var(--black-color);
   }
 }
+
+.studentCard {
+  width: 380px;
+  max-width: 92vw;
+}
+
+.studentForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

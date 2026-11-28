@@ -11,6 +11,7 @@ interface ModalProps {
 
 export function Modal({isOpened, onOpen, onClose, children}: ModalProps) {
   useEffect(() => {
+    if (!isOpened) return
     onOpen?.()
     const handleEsc = (e: KeyboardEvent) => e.code === 'Escape' && onClose?.()
     window.addEventListener('keydown', handleEsc)
@@ -19,7 +20,7 @@ export function Modal({isOpened, onOpen, onClose, children}: ModalProps) {
       window.removeEventListener('keydown', handleEsc)
       document.body.style.overflow = 'unset'
     }
-  }, [])
+  }, [isOpened])
 
   return (
     <Portal>

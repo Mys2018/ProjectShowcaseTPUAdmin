@@ -1,0 +1,161 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.counter {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--sec-color);
+  border: 1px solid var(--outline-color);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.centerState {
+  padding: 60px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.errorText {
+  color: var(--light-red-color);
+}
+
+.emptyState {
+  padding: 24px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  & p {
+    opacity: 0.7;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  gap: 12px;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+
+  &.Pending {
+    background-color: color-mix(in srgb, var(--orange-color) 20%, transparent);
+    color: var(--orange-color);
+  }
+
+  &.Resolved {
+    background-color: var(--green-20pr);
+    color: var(--primary-color);
+  }
+
+  &.Dismissed {
+    background-color: var(--grey-40pr);
+    color: var(--text-color);
+    opacity: 0.8;
+  }
+}
+
+.date,
+.id {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.id {
+  font-family: monospace;
+}
+
+.reason {
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--outline-color);
+}
+
+.cardBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.users {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.userLink {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.resolveBtn,
+.dismissBtn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.resolveBtn {
+  background-color: var(--primary-color);
+  color: var(--black-color);
+}
+
+.dismissBtn {
+  background-color: var(--bg-color);
+  border: 1px solid var(--outline-color);
+  color: var(--text-color);
+}

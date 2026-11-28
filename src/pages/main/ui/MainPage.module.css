@@ -1,0 +1,170 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.subtitle {
+  margin-top: 4px;
+  opacity: 0.65;
+  font-size: 14px;
+}
+
+.sprintBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--green-20pr);
+  color: var(--primary-color);
+  font-size: 13px;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kpiLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.kpiCard {
+  gap: 6px;
+  border: 1px solid var(--outline-color);
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--primary-color);
+  }
+}
+
+.kpiLabel {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.kpiValue {
+  font-size: var(--h2);
+  font-weight: 800;
+}
+
+.warning {
+  color: var(--orange-color);
+}
+
+.danger {
+  color: var(--light-red-color);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  gap: 12px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.itemLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.muted {
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+.moreLink {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.complaintRow {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--outline-color);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.complaintReason {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.complaintMeta {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.settingsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settingChip {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--outline-color);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+}

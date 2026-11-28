@@ -16,10 +16,13 @@ export const ProjectSlot = ({ project, partnerElement, isClickable = false, clas
     <div className={`${s.container} ${isClickable ? s.clickable : ''} ${className ?? ''}`} {...props}>
       <div className={s.header}>
         <div className={s.upper}>
-          <h6 className={s.title}>{project.meta.title}</h6>
+          <div className={s.titleGroup}>
+            <h6 className={s.title}>{project.meta.title}</h6>
+            {project.isPromoted && <span className={s.promotedBadge}>★ Промо</span>}
+          </div>
           <div className={s.tag}>
             <p>{project.primaryTag.name}</p>
-            {tagsAmount && (
+            {tagsAmount > 0 && (
               <>
                 <span className={s.dot} />
                 <p>Ещё +{tagsAmount}</p>
@@ -31,19 +34,24 @@ export const ProjectSlot = ({ project, partnerElement, isClickable = false, clas
           <p className={`${s.status} ${s[project.status]}`}>{getStatusTranslation(project.status)}</p>
           <span className={s.dot} />
           <p>{getTypeTranslation(project.type)}</p>
+          {project.partner.name && (
+            <>
+              <span className={s.dot} />
+              <p className={s.ellipsis}>{project.partner.name}</p>
+            </>
+          )}
           <span className={s.dot} />
           <p className={s.ellipsis} title={project.id}>
             {project.id}
           </p>
         </div>
       </div>
-      {partnerElement ||
-        (children && (
-          <div className={s.footer}>
-            {partnerElement}
-            {children}
-          </div>
-        ))}
+      {(partnerElement || children) && (
+        <div className={s.footer}>
+          {partnerElement}
+          {children}
+        </div>
+      )}
     </div>
   )
 }

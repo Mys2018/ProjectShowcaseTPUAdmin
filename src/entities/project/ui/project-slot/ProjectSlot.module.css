@@ -35,11 +35,30 @@
 .upper {
   display: flex;
   justify-content: space-between;
-  gap: 5px;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .title {
   font-weight: 700;
+}
+
+.promotedBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--green-20pr);
+  color: var(--primary-color);
+  white-space: nowrap;
 }
 
 .tag {
@@ -67,6 +86,7 @@
 .dot {
   aspect-ratio: 1;
   height: 4px;
+  flex-shrink: 0;
   border-radius: 50%;
   background-color: color-mix(in srgb, var(--text-color) 60%, transparent);
 }
@@ -82,21 +102,26 @@
 }
 
 .status {
-  &.active,
-  &.approved,
-  &.completed {
+  white-space: nowrap;
+  font-weight: 600;
+
+  &.Recruiting,
+  &.InProgress,
+  &.Completed {
     color: var(--primary-color);
   }
 
-  &.archived {
-    color: color-mix(in srgb, var(--text-color) 60%, transparent);
+  &.RecruitmentCompleted {
+    color: var(--blue-grey-color);
   }
 
-  &.pending {
+  &.Pending,
+  &.NeedsRework {
     color: var(--orange-color);
   }
 
-  &.rejected {
+  &.Rejected,
+  &.NotImplemented {
     color: var(--red-color);
   }
 }

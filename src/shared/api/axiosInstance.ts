@@ -2,9 +2,10 @@ import type { InternalAxiosRequestConfig } from "axios";
 import axios, { AxiosError } from "axios";
 import { ENDPOINTS } from "..";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/dev/api";
+
 export const axiosInstance = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_BASE_URL,
+  baseURL: API_BASE_URL,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
@@ -56,7 +57,7 @@ axiosInstance.interceptors.response.use(
 
       try {
         await axios.post(
-          `${import.meta.env.VITE_API_BASE_URL}${ENDPOINTS.REFRESH}`,
+          `${API_BASE_URL}${ENDPOINTS.REFRESH}`,
           {},
           { withCredentials: true },
         );

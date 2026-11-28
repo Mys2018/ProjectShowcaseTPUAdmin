@@ -12,7 +12,7 @@ export const QuickActionsUsers = () => {
   const [localQuery, setLocalQuery] = useQuerySync(query, setQuery)
 
   const { data, isLoading, isError } = useUsersByName(query.toLowerCase(), 0, 5, !!query)
-  const users = data?.users.filter(user => !chosenUsers.includes(user)) || []
+  const users = data?.users.filter(user => !chosenUsers.some(u => u.id === user.id)) || []
 
   const { mutate: setRoleMutate, isPending } = useSetUserRole()
 
